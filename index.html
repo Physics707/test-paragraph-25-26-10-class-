@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тест по физике — 10 класс</title>
+  <style>
+    :root {
+      --bg: #0b1a2d;
+      --card-bg: #142944;
+      --primary: #00f3ff;
+      --secondary: #00b8ff;
+      --accent: #00e5a5;
+      --text: #ffffff;
+      --danger: #ff4d94;
+      --gray: #7a8fa5;
+      --neon-glow: 0 0 10px rgba(0, 243, 255, 0.7);
+      --neon-hover: 0 0 15px rgba(0, 243, 255, 1);
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.5;
+      padding: 15px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1, h2, h3 {
+      margin-bottom: 15px;
+      color: var(--primary);
+      text-shadow: var(--neon-glow);
+      text-align: center;
+    }
+
+    .teacher-info {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.2rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 1rem;
+      border: 2px solid transparent;
+      transition: all 0.25s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--neon-glow);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: var(--bg);
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .btn:disabled {
+      background: var(--gray);
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .btn:not(:disabled):hover {
+      background: var(--secondary);
+      box-shadow: var(--neon-hover);
+    }
+
+    /* Тест-экран */
+    .test-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      padding: 12px 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .timer {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--danger);
+      text-shadow: 0 0 8px rgba(255, 77, 148, 0.8);
+    }
+
+    .question-number {
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .question-text {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      box-shadow: var(--shadow);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option {
+      padding: 14px;
+      background: var(--card-bg);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 1rem;
+    }
+
+    .option:hover {
+      border-color: var(--primary);
+      box-shadow: var(--neon-glow);
+    }
+
+    .option.selected {
+      background: rgba(0, 243, 255, 0.15);
+      border-color: var(--primary);
+      box-shadow: var(--neon-glow);
+    }
+
+    .next-btn {
+      margin-top: 25px;
+    }
+
+    .input-number {
+      width: 100%;
+      padding: 14px;
+      background: var(--card-bg);
+      border: 2px solid var(--gray);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .input-number:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--neon-glow);
+    }
+
+    /* Результаты */
+    .result-card {
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .result-item {
+      margin: 12px 0;
+      font-size: 1.1rem;
+    }
+
+    .score {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--accent);
+      margin: 20px 0;
+    }
+
+    /* Адаптив */
+    @media (max-width: 600px) {
+      .test-header {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .btn, input, select, .option, .input-number {
+        padding: 12px;
+        font-size: 1rem;
+      }
+
+      .question-text {
+        padding: 16px;
+        font-size: 1rem;
+      }
+    }
+
+    .disclaimer {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      line-height: 1.6;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--danger);
+    }
+
+    .disclaimer strong {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Экран 1: Ввод данных -->
+    <div id="screen1" class="screen active">
+      <h1>Тест по физике — 10 класс</h1>
+      <div class="teacher-info">Учитель физики: Кунгозин Даулет Багдашұлы</div>
+
+      <div class="form-group">
+        <label for="fullname">Фамилия Имя</label>
+        <input type="text" id="fullname" placeholder="Введите ваше ФИ">
+      </div>
+
+      <div class="form-group">
+        <label for="class">Класс</label>
+        <select id="class">
+          <option value="">— Выберите —</option>
+          <option value="10Б">10Б</option>
+          <option value="10Г">10Г</option>
+          <option value="10Д">10Д</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="variant">Вариант</label>
+        <select id="variant">
+          <option value="">— Выберите —</option>
+          <option value="1">Вариант 1</option>
+          <option value="2">Вариант 2</option>
+        </select>
+      </div>
+
+      <button class="btn" id="startBtn" disabled>Начать тест</button>
+    </div>
+
+    <!-- Экран 2: Дисклеймер -->
+    <div id="screen2" class="screen">
+      <h2>Внимание!</h2>
+      <div class="disclaimer">
+        <p><strong>Уважаемый учащийся!</strong></p>
+        <p>Тест автоматически завершится и засчитается как одна попытка, если вы:</p>
+        <ul style="text-align: left; margin-top: 10px; padding-left: 20px;">
+          <li>свернёте вкладку или браузер;</li>
+          <li>переключитесь на другое окно;</li>
+          <li>минимизируете окно.</li>
+        </ul>
+        <p style="margin-top: 15px;">На каждый вопрос даётся <strong>1,5 минуты</strong>. После истечения времени вы автоматически перейдёте к следующему вопросу.</p>
+        <p>Назад перемещаться нельзя. Удачи!</p>
+      </div>
+      <button class="btn" id="agreeBtn">Понятно, начать тест</button>
+    </div>
+
+    <!-- Экран 3: Тест -->
+    <div id="screen3" class="screen">
+      <div class="test-header">
+        <div class="question-number">Вопрос <span id="qIndex">1</span> из 10</div>
+        <div class="timer" id="timer">90</div>
+      </div>
+
+      <div class="question-text" id="qText"></div>
+
+      <div class="options" id="optionsContainer"></div>
+
+      <input type="text" id="numberInput" class="input-number" placeholder="Введите число без единиц измерения" style="display: none;">
+
+      <button class="btn next-btn" id="nextBtn" disabled>Далее</button>
+    </div>
+
+    <!-- Экран 4: Результаты -->
+    <div id="screen4" class="screen">
+      <h2>Результаты теста</h2>
+      <div class="result-card">
+        <div class="result-item"><strong>ФИ:</strong> <span id="resName"></span></div>
+        <div class="result-item"><strong>Класс:</strong> <span id="resClass"></span></div>
+        <div class="result-item"><strong>Вариант:</strong> <span id="resVariant"></span></div>
+        <div class="score">Баллы: <span id="resScore">0</span>/10</div>
+        <div class="result-item"><strong>Попытка:</strong> <span id="resAttempt">1</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================
+    // ДАННЫЕ ТЕСТА
+    // ============================
+
+    const testVariants = {
+      1: [
+        // Вариант 1
+        { type: 'mc', q: 'Какой пар называют насыщенным?', 
+          opts: ['Пар при 100°C', 'Пар, находящийся в динамическом равновесии с жидкостью', 'Любой водяной пар', 'Пар при атмосферном давлении'],
+          ans: 1 },
+        { type: 'mc', q: 'Как температура кипения зависит от давления?', 
+          opts: ['Не зависит', 'Повышается при уменьшении давления', 'Понижается при увеличении давления', 'Повышается при увеличении давления'],
+          ans: 3 },
+        { type: 'mc', q: 'Что такое критическая температура?', 
+          opts: ['Температура кипения', 'Максимальная температура кипения', 'Температура, выше которой вещество не может быть жидким', 'Температура замерзания'],
+          ans: 2 },
+        { type: 'mc', q: 'Чем отличается пар от газа?', 
+          opts: ['Пар — это газообразное состояние ниже критической температуры', 'Пар тяжелее', 'Пар не прозрачен', 'Пар не сжимаем'],
+          ans: 0 },
+        { type: 'mc', q: 'Абсолютная влажность измеряется в:', 
+          opts: ['%', '°C', 'г/м³', 'Па'],
+          ans: 2 },
+        { type: 'mc', q: 'Точка росы — это:', 
+          opts: ['Температура, при которой выпадает дождь', 'Температура, при которой пар конденсируется', 'Температура замерзания росы', 'Температура кипения'],
+          ans: 1 },
+        { type: 'mc', q: 'Формула относительной влажности:', 
+          opts: ['φ = ρ × ρ₀ × 100%', 'φ = (ρ₀ / ρ) × 100%', 'φ = (ρ / ρ₀) × 100%', 'φ = ρ + ρ₀'],
+          ans: 2 },
+        
+        // Числовые
+        { type: 'num', q: 'Плотность насыщенного пара воды при 50°C = 83 г/м³. Чему равна абсолютная влажность при φ = 60%? Ответ дайте в г/м³.', ans: 49.8 },
+        { type: 'num', q: 'Давление насыщенного пара при 20°C = 2.33 кПа. После нагрева до 30°C при постоянном объёме давление стало 2.41 кПа. На сколько кПа изменилось давление? Ответ округлите до сотых.', ans: 0.08 },
+        { type: 'num', q: 'В сосуде объёмом 4V: 3V с φ₁=20%, V с φ₂=80%. Найдите φ после смешивания. Ответ в %.', ans: 35 }
+      ],
+      2: [
+        // Вариант 2
+        { type: 'mc', q: 'Силы поверхностного натяжения направлены:', 
+          opts: ['Перпендикулярно поверхности', 'Вглубь жидкости', 'По касательной к поверхности', 'Вверх'],
+          ans: 2 },
+        { type: 'mc', q: 'Коэффициент поверхностного натяжения измеряется в:', 
+          opts: ['Н/м', 'Н·м', 'Па', 'Дж/м²'],
+          ans: 0 },
+        { type: 'mc', q: 'Смачивание происходит, если:', 
+          opts: ['Когезия > адгезии', 'Адгезия > когезии', 'Температура высокая', 'Жидкость не вязкая'],
+          ans: 1 },
+        { type: 'mc', q: 'Капиллярное явление — это:', 
+          opts: ['Испарение', 'Кипение', 'Подъём или опускание жидкости в узких трубках', 'Распространение запаха'],
+          ans: 2 },
+        { type: 'mc', q: 'Мыльный пузырь имеет:', 
+          opts: ['Одну поверхность', 'Две поверхности', 'Три поверхности', 'Нет поверхностей'],
+          ans: 1 },
+        { type: 'mc', q: 'Ртуть в капилляре:', 
+          opts: ['Поднимается', 'Опускается', 'Не меняется', 'Испаряется'],
+          ans: 1 },
+        { type: 'mc', q: 'Сила, действующая на спичку: F =', 
+          opts: ['σ l', '(σ₁+σ₂) l', '(σ₁−σ₂) l', 'σ l²'],
+          ans: 2 },
+        
+        // Числовые
+        { type: 'num', q: 'Спичка l = 4 см. σ₁ = 72 мН/м, σ₂ = 33 мН/м. Найдите силу в мН.', ans: 1.56 },
+        { type: 'num', q: 'Капля массой 0.01 г отрывается от пипетки d = 0.4 мм. Найдите σ в мН/м (g=9.8). Ответ округлите до целого.', ans: 78 },
+        { type: 'num', q: 'Радиус мыльного пузыря 4 см, σ = 40 мН/м. Найдите работу в мкДж, умноженную на 1000. Ответ округлите до целого.', ans: 1608 }
+      ]
+    };
+
+    // ============================
+    // ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+    // ============================
+
+    let studentName = '';
+    let studentClass = '';
+    let variant = 1;
+    let currentQuestion = 0;
+    let answers = Array(10).fill(null);
+    let timer;
+    let timeLeft = 90;
+    let attempt = 1;
+
+    // ============================
+    // DOM
+    // ============================
+
+    const screen1 = document.getElementById('screen1');
+    const screen2 = document.getElementById('screen2');
+    const screen3 = document.getElementById('screen3');
+    const screen4 = document.getElementById('screen4');
+
+    const fullnameInput = document.getElementById('fullname');
+    const classSelect = document.getElementById('class');
+    const variantSelect = document.getElementById('variant');
+    const startBtn = document.getElementById('startBtn');
+
+    const agreeBtn = document.getElementById('agreeBtn');
+
+    const qIndexEl = document.getElementById('qIndex');
+    const qTextEl = document.getElementById('qText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const numberInput = document.getElementById('numberInput');
+    const nextBtn = document.getElementById('nextBtn');
+    const timerEl = document.getElementById('timer');
+
+    // ============================
+    // СОБЫТИЯ
+    // ============================
+
+    fullnameInput.addEventListener('input', checkStartBtn);
+    classSelect.addEventListener('change', checkStartBtn);
+    variantSelect.addEventListener('change', checkStartBtn);
+
+    startBtn.addEventListener('click', () => {
+      studentName = fullnameInput.value.trim();
+      studentClass = classSelect.value;
+      variant = parseInt(variantSelect.value);
+      showScreen(2);
+    });
+
+    agreeBtn.addEventListener('click', startTest);
+
+    nextBtn.addEventListener('click', goToNextQuestion);
+
+    // Античитинг
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        finishTest();
+      }
+    });
+
+    window.addEventListener('blur', () => {
+      finishTest();
+    });
+
+    // ============================
+    // ФУНКЦИИ
+    // ============================
+
+    function checkStartBtn() {
+      startBtn.disabled = !(fullnameInput.value.trim() && classSelect.value && variantSelect.value);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(`screen${id}`).classList.add('active');
+    }
+
+    function startTest() {
+      currentQuestion = 0;
+      answers = Array(10).fill(null);
+      showQuestion();
+      startTimer();
+      showScreen(3);
+    }
+
+    function showQuestion() {
+      const q = testVariants[variant][currentQuestion];
+      qIndexEl.textContent = currentQuestion + 1;
+      qTextEl.textContent = q.q;
+
+      // Скрыть всё
+      optionsContainer.style.display = 'none';
+      numberInput.style.display = 'none';
+      nextBtn.disabled = true;
+
+      if (q.type === 'mc') {
+        optionsContainer.innerHTML = '';
+        optionsContainer.style.display = 'flex';
+        q.opts.forEach((opt, i) => {
+          const div = document.createElement('div');
+          div.className = 'option';
+          div.textContent = String.fromCharCode(65 + i) + ') ' + opt;
+          div.dataset.index = i;
+          div.addEventListener('click', () => selectOption(div, i));
+          if (answers[currentQuestion] === i) div.classList.add('selected');
+          optionsContainer.appendChild(div);
+        });
+      } else {
+        numberInput.style.display = 'block';
+        numberInput.value = answers[currentQuestion] || '';
+        numberInput.addEventListener('input', () => {
+          const val = numberInput.value.trim();
+          if (val !== '') {
+            answers[currentQuestion] = parseFloat(val);
+            nextBtn.disabled = false;
+          } else {
+            answers[currentQuestion] = null;
+            nextBtn.disabled = true;
+          }
+        });
+        if (answers[currentQuestion] !== null) {
+          nextBtn.disabled = false;
+        }
+      }
+    }
+
+    function selectOption(el, index) {
+      document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      answers[currentQuestion] = index;
+      nextBtn.disabled = false;
+    }
+
+    function startTimer() {
+      timeLeft = 90;
+      updateTimer();
+      clearInterval(timer);
+      timer = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          goToNextQuestion();
+        }
+      }, 1000);
+    }
+
+    function updateTimer() {
+      timerEl.textContent = timeLeft;
+      if (timeLeft <= 10) {
+        timerEl.style.color = 'var(--danger)';
+        timerEl.style.textShadow = '0 0 10px rgba(255, 77, 148, 1)';
+      } else {
+        timerEl.style.color = 'var(--danger)';
+        timerEl.style.textShadow = '0 0 8px rgba(255, 77, 148, 0.8)';
+      }
+    }
+
+    function goToNextQuestion() {
+      currentQuestion++;
+      if (currentQuestion >= 10) {
+        finishTest();
+      } else {
+        showQuestion();
+        startTimer();
+      }
+    }
+
+    function finishTest() {
+      clearInterval(timer);
+      // Подсчёт баллов
+      let score = 0;
+      const questions = testVariants[variant];
+      for (let i = 0; i < 10; i++) {
+        if (questions[i].type === 'mc') {
+          if (answers[i] === questions[i].ans) score++;
+        } else {
+          // Числовой — допуск ±0.1 или ±1% (что больше)
+          const given = answers[i];
+          const correct = questions[i].ans;
+          if (given !== null) {
+            const diff = Math.abs(given - correct);
+            const tolerance = Math.max(0.1, Math.abs(correct * 0.01));
+            if (diff <= tolerance) score++;
+          }
+        }
+      }
+
+      // Показ результатов
+      document.getElementById('resName').textContent = studentName;
+      document.getElementById('resClass').textContent = studentClass;
+      document.getElementById('resVariant').textContent = `Вариант ${variant}`;
+      document.getElementById('resScore').textContent = score;
+      document.getElementById('resAttempt').textContent = attempt;
+
+      showScreen(4);
+    }
+  </script>
+</body>
+</html>
